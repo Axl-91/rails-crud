@@ -75,6 +75,9 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      - name: Patch Capybara for Chrome 158
+        run: bundle exec ruby script/patch_capybara.rb
+
       - name: Run tests
         env:
           RAILS_ENV: test
